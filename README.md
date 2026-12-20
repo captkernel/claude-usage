@@ -81,6 +81,17 @@ The app stores its state in `%APPDATA%\Claude Usage`: settings, usage history, t
 
 The Learnings scan reads your transcripts locally. Its cache holds per-session summaries (session titles, project paths, token counts, file paths that were read repeatedly, short tool-call labels), not the full transcript text. It sends nothing anywhere unless you click "Ask Claude", which sends that one finding's summary and evidence.
 
+## Known limitations
+
+- **Undocumented endpoints.** `api/oauth/usage` and `api/oauth/profile` are not a public API. Anthropic can change or block them at any time, and the widget will then show the last reading until it's updated.
+- **Electron 33.** The app is pinned to Electron 33, which is past end-of-life. It loads only its own local pages, but an upgrade to a current Electron is the next planned change.
+- **Windows only.** The tray, hotkey, notifications and packaging script are Windows-specific.
+- **Workspace grouping.** In the token breakdown, projects inside a folder named `Claude` are grouped as one workspace. Other layouts are shown by folder name.
+
+## Related
+
+[AgentBridge](https://github.com/captkernel/agentbridge) uses Claude Code and OpenAI Codex together. It reads this widget's status-line feed to route work to whichever plan has room.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
