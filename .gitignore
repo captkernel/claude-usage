@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+out/
+*.log
+
+# Built from your own local usage data by scripts/ui-harness/build.js
+scripts/ui-harness/fixture.js
+scripts/ui-harness/*.png

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>Claude Usage — Details</title>
+  <link rel="stylesheet" href="details.css" />
+  <link rel="stylesheet" href="learnings.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.6 6.1 5.6-3-3 5.6 6.1 1.6-6.1 1.6 3 5.6-5.6-3L12 21.5l-1.6-6.1-5.6 3 3-5.6L1.7 12l6.1-1.6-3-5.6 5.6 3z"/></svg>
+      <div>
+        <h1>Claude usage <span id="plan" class="chip">—</span></h1>
+        <div id="meta" class="meta">Connecting…</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-btn-usage" aria-selected="true">Usage</button>
+      <button role="tab" id="tab-btn-learnings" aria-selected="false">Learnings <span id="learn-badge" class="badge" hidden></span></button>
+    </nav>
+    <button id="refresh" class="btn">Refresh</button>
+  </header>
+
+  <main id="tab-learnings" hidden>
+    <div class="lhead">
+      <div>
+        <h2>What your usage is teaching you</h2>
+        <p id="learn-stats" class="sub">Not analysed yet.</p>
+        <p class="sub">Spotting these is automatic, local and free. <b>Nothing changes until you click Apply</b> on a specific item, and every Apply can be undone. "Ask Claude" uses about 1–2k tokens per click.</p>
+      </div>
+      <button id="learn-run" class="btn">Analyse again</button>
+    </div>
+    <div id="learn-filters" class="chips" role="group" aria-label="Filter learnings"></div>
+    <div id="learn-list" class="llist"></div>
+    <section id="learn-pending-sec" hidden>
+      <h3>Unlocks with more data</h3>
+      <ul id="learn-pending" class="pending"></ul>
+    </section>
+  </main>
+
+  <main id="tab-usage">
+    <div id="error" class="error" hidden></div>
+
+    <section>
+      <h2>Your plan limits</h2>
+      <div id="limits" class="lgrid"></div>
+      <div class="legend">
+        <span><i class="lg-fill"></i> used so far</span>
+        <span><i class="lg-ghost"></i> where you'll be at reset if you keep this speed</span>
+        <span><i class="lg-mark"></i> how much of the window has passed — bar past the line = using it faster than time</span>
+      </div>
+    </section>
+
+    <section id="today-sec" hidden>
+      <h2>Today on this laptop <span class="h2sub">Claude Code, since midnight</span></h2>
+      <div id="kpis" class="kpis"></div>
+      <div class="two">
+        <div class="panel">
+          <h3>By model</h3>
+          <table class="tbl" id="by-model"></table>
+        </div>
+        <div class="panel">
+          <h3>By project</h3>
+          <table class="tbl" id="by-project"></table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>What the tokens were</h3>
+        <div id="mix" class="mix"></div>
+        <ul id="mix-legend" class="mixlegend"></ul>
+      </div>
+    </section>
+
+    <section id="sessions-sec" hidden>
+      <h2>Live sessions <span class="h2sub" id="sessions-sub"></span></h2>
+      <table class="tbl sessions" id="sessions"></table>
+      <p class="note ctx-note" id="sessions-note" hidden></p>
+    </section>
+
+    <section id="week-sec" hidden>
+      <h2>Where this week's usage went</h2>
+      <div class="panel">
+        <div id="week-bar" class="mix"></div>
+        <ul id="week-legend" class="mixlegend"></ul>
+        <p id="extra" class="note"></p>
+      </div>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="details.js"></script>
+  <script src="learnings.js"></script>
+</body>
+</html>

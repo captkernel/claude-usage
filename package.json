@@ -1,0 +1,27 @@
+{
+  "name": "claude-usage",
+  "productName": "Claude Usage",
+  "version": "1.0.0",
+  "description": "Windows tray widget showing live Claude plan usage (session / weekly / per-model limits) for the account Claude Code is signed into, summoned with Ctrl+Alt+W.",
+  "author": "captKernel",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/captkernel/claude-usage.git"
+  },
+  "homepage": "https://github.com/captkernel/claude-usage#readme",
+  "bugs": "https://github.com/captkernel/claude-usage/issues",
+  "keywords": ["claude", "claude-code", "usage", "rate-limits", "tray", "electron", "windows"],
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/run.mjs",
+    "test": "node --test test/",
+    "package": "powershell -ExecutionPolicy Bypass -File scripts/package-standalone.ps1"
+  },
+  "devDependencies": {
+    "electron": "33.4.11"
+  }
+}
